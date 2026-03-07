@@ -24,7 +24,12 @@ textElements.forEach((element) => {
 // Musik
 const music = document.getElementById('linkmp3');
 music.volume = 0.5;
+music.loop = true;
 
-document.addEventListener('click', function() {
-  music.play();
-}, { once: true });
+// Coba autoplay langsung
+music.play().catch(() => {
+  // Kalau browser blokir autoplay, tunggu klik pertama
+  document.addEventListener('click', function() {
+    music.play();
+  }, { once: true });
+});
