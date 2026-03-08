@@ -109,3 +109,13 @@ a {
   fill: white;
   transform: scale(1.2);
 }
+/* Transisi halaman */
+body {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
