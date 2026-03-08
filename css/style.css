@@ -1214,3 +1214,11 @@ body {
 }
 
 /*# sourceMappingURL=style.css.map */
+body {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
