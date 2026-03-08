@@ -341,6 +341,41 @@
 
     draw();
   </script>
+  <script>
+  document.addEventListener('touchstart', function(e) {
+    const touch = e.touches[0];
+    createHeart(touch.clientX, touch.clientY);
+  });
+
+  // Untuk laptop/PC juga bisa
+  document.addEventListener('click', function(e) {
+    createHeart(e.clientX, e.clientY);
+  });
+
+  function createHeart(x, y) {
+    const heart = document.createElement('div');
+    heart.innerHTML = '❤️';
+    heart.style.cssText = `
+      position: fixed;
+      left: ${x}px;
+      top: ${y}px;
+      font-size: ${Math.random() * 20 + 15}px;
+      pointer-events: none;
+      z-index: 99999;
+      animation: floatHeart 1s ease-out forwards;
+      transform: translate(-50%, -50%);
+    `;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+  }
+</script>
+
+<style>
+  @keyframes floatHeart {
+    0%   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -150%) scale(1.5); }
+  }
+</style>
 
 </body>
 </html>
