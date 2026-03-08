@@ -33,3 +33,13 @@ music.play().catch(() => {
     music.play();
   }, { once: true });
 });
+
+// Transisi keluar
+document.querySelector('.btn').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.body.style.transition = 'opacity 0.8s ease';
+  document.body.style.opacity = '0';
+  setTimeout(() => {
+    window.location.href = 'flower.html';
+  }, 800);
+});
